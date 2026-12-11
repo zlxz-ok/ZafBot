@@ -47,7 +47,7 @@ The version columns below are the original collection's versions. Exact versions
 
 ## Package-specific warnings and distribution notes
 
-- **CustomTkinter 6.0.0:** The conflict was checked against the exact PyPI 6.0.0 wheel and source distribution and the upstream `v6.0.0` tag. Both distributions and upstream `setup.cfg` declare CC0-1.0 in metadata and carry an MIT classifier, while the included `LICENSE` is MIT, Copyright (c) 2023 Tom Schimansky. The sources and hashes are recorded in the final audit section. This evidence confirms the conflict but does not resolve which grant controls; both original license texts are retained below and the issue remains pending.
+- **CustomTkinter 6.0.0:** The conflict was checked against the exact PyPI 6.0.0 wheel and source distribution and the upstream `v6.0.0` tag. Both distributions and upstream `setup.cfg` declare CC0-1.0 in metadata and carry an MIT classifier, while the included `LICENSE` is MIT, Copyright (c) 2023 Tom Schimansky. Version 6.0.0 is present in all four published ZafBot artifacts; the sources and hashes are recorded in the final audit section. Upstream issue [#2857](https://github.com/TomSchimansky/CustomTkinter/issues/2857) was closed after a collaborator directed the reporter to the `Custom2kinter` fork, but did not expressly resolve the license grant for the original CustomTkinter 6.0.0 release. Both original license texts are retained below and the conflict remains pending.
 - **BeautifulSoup4 4.15.0:** Its collected `LICENSE` contains the complete MIT license grant and text, followed by attribution notices for incorporated html5lib code and the optional SoupSieve dependency. The accompanying AUTHORS text is also reproduced below. This verifies the content present in the collected official `LICENSE`; no separate `COPYING.txt` was present in the collection.
 - **Requests 2.33.1:** Its collected distribution includes a LICENSE and NOTICE; both texts are reproduced below.
 - **Selenium 4.52.0:** Its collected distribution includes LICENSE and NOTICE, plus a Selenium Manager third-party notice; all are reproduced below.
@@ -9783,13 +9783,14 @@ The Linux release binaries expose the following versions through embedded module
 | Package | Linux CLI and GUI evidence |
 |---|---|
 | beautifulsoup4 | 4.15.0 |
-| customtkinter | GUI: 6.0.0; CLI: pending verification |
+| customtkinter | CLI and GUI: 6.0.0 (embedded `__version__` constant) |
 | Selenium | 4.52.0 |
 | Requests | 2.33.1 |
 | darkdetect | 0.8.0 |
 | packaging | 25.0 |
 | prompt-toolkit | 3.0.53 |
 | wcwidth | 0.9.4 |
+| soupsieve | CLI and GUI: 2.8.3 (embedded `__version_info__`) |
 | markdown-it-py | 4.2.0 |
 | mdurl | 0.1.2 |
 | Pygments | 2.21.0 |
@@ -9806,9 +9807,9 @@ The Linux release binaries expose the following versions through embedded module
 | wsproto | 1.3.2 |
 | h11 | 0.16.0 |
 | websocket-client | 1.9.2 |
-| InquirerPy, Rich, soupsieve, typing_extensions, pfzy | Pending: no retained distribution metadata or version constant sufficient to verify the exact Linux artifact version |
+| InquirerPy, Rich, typing_extensions, pfzy | Pending: no retained distribution metadata or version constant sufficient to verify the exact Linux artifact version |
 
-`requirements.txt` is unpinned. The Windows build logs give a complete resolved list for those two runs; they do not establish future build versions. No corresponding Linux build logs were available, so the five Linux entries marked pending must not be inferred from the historical collection report.
+`requirements.txt` is unpinned. The Windows build logs give a complete resolved list for those two runs; they do not establish future build versions. No corresponding Linux build logs were available, so the four Linux entries marked pending must not be inferred from the historical collection report.
 
 ### Verification of Windows release source license texts
 
@@ -9849,7 +9850,9 @@ The discrepancy is present in the exact PyPI release and in upstream; it is not 
 | PyPI source distribution | [customtkinter-6.0.0.tar.gz](https://files.pythonhosted.org/packages/c4/36/aee6ed9171a5a232da66a8b257752bd03d25b487c9d67ba367ad159bd976/customtkinter-6.0.0.tar.gz); SHA-256 `c782df167bc64ab3fc3140286df06967ac2de4dcc97dd5958426fe9c1a98057b`. |
 | Upstream tag | [`v6.0.0/setup.cfg`](https://github.com/TomSchimansky/CustomTkinter/blob/v6.0.0/setup.cfg) declares CC0-1.0; [`v6.0.0/LICENSE`](https://github.com/TomSchimansky/CustomTkinter/blob/v6.0.0/LICENSE) contains MIT, Copyright (c) 2023 Tom Schimansky. |
 
-The Windows build logs resolve CustomTkinter 6.0.0 in both builds. The GUI Linux artifact contains version 6.0.0; the CLI Linux artifact's inclusion/version is not established by the available evidence. The MIT and CC0-1.0 full texts above remain available, but neither source resolves the legal conflict. Do not select one declaration by assumption; obtaining authoritative clarification from the upstream copyright holder remains outstanding.
+The Windows build logs resolve CustomTkinter 6.0.0 in both builds. The Linux CLI and GUI embedded module bytecode each contains the `6.0.0` version constant, so the exact version is verified in all four published artifacts. This resolves the version uncertainty, not the license conflict.
+
+In [upstream issue #2857](https://github.com/TomSchimansky/CustomTkinter/issues/2857), a collaborator said the issue should be addressed in the `Custom2kinter` fork and that its 5.3.0 release was identical to upstream CustomTkinter 6.0.0. The issue author accepted that response and closed the issue. The response does not explicitly state whether the original CustomTkinter 6.0.0 distribution is MIT or CC0-1.0, and it is not a statement by the original copyright holder. Do not treat it as resolving the conflict or replace the distributed dependency without authorization. The MIT and CC0-1.0 full texts above remain available; authoritative clarification for the original release is still outstanding.
 
 ### Certifi 2026.10.23 (MPL-2.0): four-artifact verification
 
@@ -9870,7 +9873,183 @@ Selenium 4.52.0 and Selenium Manager 0.4.52 are present in all four ZafBot artif
 
 The packaged manager version reports `0.4.52`. It is shipped with Selenium and is not fetched at runtime. Selenium Manager can, when needed, fetch browser drivers or browsers; that does not mean the manager itself is downloaded. The Selenium `4.52.0` upstream source tag resolves to commit `5b37fd4d98c08d6a43a0790417f91b8f6f32fb5c`; its [`rust/Cargo.toml`](https://github.com/SeleniumHQ/selenium/blob/selenium-4.52.0/rust/Cargo.toml) identifies Selenium Manager 0.4.52 under Apache-2.0. The four bundled manager binaries, SBOM, and manager notice match the official Selenium wheel, so no local change to those distributed components was detected.
 
-The manager's complete license notice is reproduced in the collected Selenium Manager material above. The CycloneDX SBOM is present in the inspected artifacts. They report different aggregates: the SBOM has 312 component records and 291 distinct names; the notice's license-category counts sum to 296; upstream `Cargo.lock` has 325 package entries and 304 distinct names, including development dependencies. These counts describe different source files/scopes; their exact reconciliation is pending. The six MPL-2.0 crates named in both the notice and SBOM were downloaded from crates.io. The archive SHA-256 values match the crates.io registry, Cargo.lock checksums, and SBOM:
+The official Selenium Manager license notice is reproduced in the collected material above. The CycloneDX SBOM is present in the inspected artifacts. Their counts can be reconciled by comparing exact package/version records: the SBOM contains 312 component records (291 names), all found in upstream `Cargo.lock`; its 312 records do not appear one-for-one in the license notice. The notice has 296 `Used by` license assignments, representing 294 distinct package/version pairs; `ring 0.17.14` and `unicode-ident 1.0.27` are each listed twice. Of those 294 pairs, 293 match SBOM components and one is the Selenium Manager root package (`selenium-manager 0.4.52`), which is not a third-party SBOM component. The SBOM has 19 exact package/version records not enumerated in the notice's `Used by` lists; their declarations, direct source archives, and archive hashes are recorded in the supplement below. The notice lists different versions for `bitflags`, `rand`, and `rand_core`. Upstream `Cargo.lock` has 325 records (304 names), including 13 records absent from the SBOM: the Selenium Manager root package and `assert_cmd 2.2.2`, `bstr 1.13.1`, `difflib 0.4.0`, `glob 0.3.4`, `predicates 3.1.4`, `predicates-core 1.0.10`, `predicates-tree 1.0.13`, `relative-path 1.9.3`, `rstest 0.28.0`, `rstest_macros 0.28.0`, `termtree 0.5.1`, and `wait-timeout 0.2.1`. These are exact set differences; they do not establish which components are linked into a particular platform binary.
+
+### Selenium Manager SBOM components absent from the collected notice
+
+The following exact crate archives were downloaded from crates.io. Their `Cargo.toml` license declarations match the SBOM expressions below, and the listed SHA-256 values were computed from the downloaded archives. Each expression offers MIT as an explicit licensing option; this supplement preserves that option's source notice. These SBOM records are not, by themselves, proof that each crate is linked into every platform-specific manager binary.
+
+| Crate | Version | SBOM license expression | Official source archive | SHA-256 |
+|---|---:|---|---|---|
+| base64ct | 1.8.3 | Apache-2.0 OR MIT | [crates.io download](https://crates.io/api/v1/crates/base64ct/1.8.3/download) | `2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06` |
+| bitflags | 1.3.2 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/bitflags/1.3.2/download) | `bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a` |
+| chacha20 | 0.10.2 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/chacha20/0.10.2/download) | `65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06` |
+| defmt | 1.2.0 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/defmt/1.2.0/download) | `e4a0795ac740cb54d7b3775c9c17345f6aaecf884c01733b39d6017738e0e3e1` |
+| defmt-macros | 1.2.0 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/defmt-macros/1.2.0/download) | `840bb056bd99c495c9188198a258ab787c79f306d864db3e6e8451442d6d8366` |
+| defmt-parser | 1.1.0 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/defmt-parser/1.1.0/download) | `71958f69fb2de856c5dd51ac9377e986ca1aa5919f931bf5395a807277f889a0` |
+| futures-io | 0.3.34 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/futures-io/0.3.34/download) | `53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed` |
+| futures-sink | 0.3.34 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/futures-sink/0.3.34/download) | `1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d` |
+| jiff-static | 0.2.38 | Unlicense OR MIT | [crates.io download](https://crates.io/api/v1/crates/jiff-static/0.2.38/download) | `2cc9817253cf7c7ee4684451bd327e88d6f3658014e54a29198625590650695c` |
+| lru-slab | 0.1.3 | MIT OR Apache-2.0 OR Zlib | [crates.io download](https://crates.io/api/v1/crates/lru-slab/0.1.3/download) | `4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f` |
+| quinn | 0.11.12 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/quinn/0.11.12/download) | `4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11` |
+| quinn-proto | 0.11.19 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/quinn-proto/0.11.19/download) | `0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe` |
+| quinn-udp | 0.5.16 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/quinn-udp/0.5.16/download) | `af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016` |
+| rand | 0.10.3 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/rand/0.10.3/download) | `65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af` |
+| rand_core | 0.10.1 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/rand_core/0.10.1/download) | `63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69` |
+| rand_pcg | 0.10.2 | MIT OR Apache-2.0 | [crates.io download](https://crates.io/api/v1/crates/rand_pcg/0.10.2/download) | `caa0f4137e1c0a72f4c651489402276c8e8e1cf081f3b0ba156d2cbeef09e86a` |
+| rustc-hash | 2.1.3 | Apache-2.0 OR MIT | [crates.io download](https://crates.io/api/v1/crates/rustc-hash/2.1.3/download) | `6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d` |
+| tinyvec | 1.13.3 | Zlib OR Apache-2.0 OR MIT | [crates.io download](https://crates.io/api/v1/crates/tinyvec/1.13.3/download) | `fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee` |
+| zerocopy-derive | 0.8.63 | BSD-2-Clause OR Apache-2.0 OR MIT | [crates.io download](https://crates.io/api/v1/crates/zerocopy-derive/0.8.63/download) | `863ad3ac83293fb4d740aedbfdc9240dd8d1a50c1099acd76ce80ce7c7230c7f` |
+
+The exact MIT license texts for `bitflags`, `chacha20`, `futures-io`, `futures-sink`, `jiff-static`, `rand`, `rustc-hash`, `tinyvec`, and `zerocopy-derive` are already present in the original Selenium Manager notice above. The additional MIT texts below were absent there. `defmt`, `defmt-macros`, and `defmt-parser` share the same exact MIT text; likewise `quinn`, `quinn-proto`, and `quinn-udp`.
+
+#### base64ct 1.8.3 — LICENSE-MIT
+
+```text
+Copyright (c) 2014 Steve "Sc00bz" Thomas (steve at tobtu dot com)
+Copyright (c) 2021-2025 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+#### defmt 1.2.0, defmt-macros 1.2.0, defmt-parser 1.1.0 — LICENSE-MIT
+
+```text
+Copyright (c) Ferrous Systems
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+#### lru-slab 0.1.3 — LICENSE-MIT
+
+```text
+Copyright (c) 2024 The lru-slab Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+#### quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16 — LICENSE-MIT
+
+```text
+Copyright (c) 2018 The quinn Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+#### rand_core 0.10.1 — LICENSE-MIT
+
+```text
+Copyright (c) 2018-2026 The Rand Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+#### rand_pcg 0.10.2 — LICENSE-MIT
+
+```text
+Copyright (c) 2014-2017 Melissa O'Neill and PCG Project contributors
+Copyright 2018 Developers of the Rand project
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+The six MPL-2.0 crates named in both the original notice and SBOM were downloaded from crates.io. Their archive SHA-256 values match the crates.io registry, `Cargo.lock` checksums, and SBOM:
 
 | Crate | Version | Official source archive | SHA-256 |
 |---|---:|---|---|
@@ -9901,7 +10080,7 @@ not linked into a combined executable.)
 
 The Windows build logs show these Apache-2.0 runtime hooks embedded in the generated applications: `pyi_rth_inspect.py` and `pyi_rth_pkgutil.py` (Copyright (c) 2021-2023, PyInstaller Development Team); `pyi_rth_setuptools.py` (2022-2023); `pyi_rth_multiprocessing.py` (2017-2023); and `pyi_rth__tkinter.py` (2013-2023). The full Apache-2.0 text is already reproduced above. These hook notices do not change ZafBot's MIT license. The GPL bootloader exception likewise does not impose GPL on ZafBot's own source. Modifications to PyInstaller itself, if distributed, would be a separate matter and are not part of this documentation-only change.
 
-The exact PyInstaller version for the Linux executables could not be established: the available build workflows/logs cover the Windows builds, and the Linux artifacts do not retain PyInstaller build-tool distribution metadata. This remains pending rather than inferred from the Windows version.
+The exact PyInstaller version and runtime hooks for the Linux executables could not be established: the available build workflows/logs cover the Windows builds, and the Linux artifacts do not retain PyInstaller build-tool distribution metadata. These remain pending rather than inferred from the Windows version.
 
 ### Distribution and scope
 
@@ -9916,13 +10095,14 @@ The exact PyInstaller version for the Linux executables could not be established
 | Status | Finding |
 |---|---|
 | RESUELTO | ZafBot's own `LICENSE` remains MIT and unmodified. The Windows CLI and GUI package versions are verified from their build logs; the corresponding license files were checked against the exact Windows source distributions. |
+| RESUELTO | CustomTkinter 6.0.0 is verified in all four published executables: Windows build logs identify it, and both Linux embedded modules contain the version constant. This resolves the version discrepancy only, not the conflicting license declarations. |
 | VERIFICADO | Certifi 2026.10.23, its bundled CA file hash, official source archive, and MPL-2.0 notice were checked in all four release artifacts. |
 | VERIFICADO | Selenium 4.52.0 and Selenium Manager 0.4.52 are included; the manager binaries match the official Selenium wheel. All six MPL-2.0 crate sources, versions, license declarations, and SHA-256 values were checked against official crates.io downloads, Cargo.lock, and the SBOM. |
 | VERIFICADO | PyInstaller 6.22.3, its GPL bootloader exception, the Apache-2.0 runtime hooks observed in both Windows build logs, and the official license guidance were checked for the Windows builds. |
 | PENDIENTE | CustomTkinter 6.0.0 has a verified but unresolved CC0-1.0 metadata / MIT LICENSE and classifier conflict. No single license is selected by assumption. |
-| PENDIENTE | Exact Linux artifact versions for InquirerPy, Rich, soupsieve, typing_extensions, pfzy, and CustomTkinter in the Linux CLI are not established by retained metadata or build logs. |
+| PENDIENTE | Exact Linux artifact versions for InquirerPy, Rich, typing_extensions, and pfzy are not established by retained metadata or version constants. |
 | PENDIENTE | The exact PyInstaller version and runtime hooks used for the Linux builds are not established. |
-| PENDIENTE | The Selenium Manager NOTICE/SBOM/Cargo.lock package-count aggregates (296, 312/291, and 325/304 respectively) have not been reconciled. The six MPL crates themselves are identified and verified. |
-| PENDIENTE | The manager SBOM identifies the six MPL crates as resolved components, but does not independently prove that every crate is linked into every platform-specific manager binary. |
+| VERIFICADO | Selenium Manager NOTICE/SBOM/Cargo.lock counts were reconciled by exact package/version set comparison. Nineteen SBOM records absent from the original NOTICE are identified with source links, license expressions, hashes, and the additional MIT notices not already present in the notice. |
+| PENDIENTE | Neither the Selenium Manager SBOM nor its original NOTICE proves that each listed Rust component, including the six MPL-2.0 crates, is linked into every platform-specific manager binary. |
 | PENDIENTE | Previously published GitHub release assets were not updated by this repository-only task. A distributor must ensure that the notices and the exact source access required for each binary accompany the distribution; this document does not assert that a link alone automatically fulfils those obligations. |
 | NO APLICA | The presence of PyInstaller under its bootloader exception does not require relicensing ZafBot under GPL. The six MPL-2.0 Rust crates do not, solely by their presence, require publication of all Selenium or ZafBot source code; obligations remain applicable to the MPL-covered files and any modifications to them. |
