@@ -4,6 +4,8 @@ ZafBot is an independent project. The project itself is licensed under MIT; see 
 
 This inventory reproduces the collected dependency records from the maintainer review dated November 13, 2026. It describes that reviewed environment, not every file in a particular PyInstaller executable. Versions and bundled components can differ between builds.
 
+The version columns below are the original collection's versions. Exact versions verified in the published Windows and Linux executables, and items that could not be verified, are recorded in the final audit section.
+
 ## Direct dependencies
 
 | Package | Version reviewed | License declaration | Project |
@@ -45,7 +47,7 @@ This inventory reproduces the collected dependency records from the maintainer r
 
 ## Package-specific warnings and distribution notes
 
-- **CustomTkinter 6.0.0:** The collected documentation reports conflicting declarations: package metadata says CC0-1.0, while the upstream `LICENSE` says MIT. The package metadata also has an MIT classifier according to the reviewed notice. This conflict is preserved, not resolved here; verify the exact version and source used for each build.
+- **CustomTkinter 6.0.0:** The conflict was checked against the exact PyPI 6.0.0 wheel and source distribution and the upstream `v6.0.0` tag. Both distributions and upstream `setup.cfg` declare CC0-1.0 in metadata and carry an MIT classifier, while the included `LICENSE` is MIT, Copyright (c) 2023 Tom Schimansky. The sources and hashes are recorded in the final audit section. This evidence confirms the conflict but does not resolve which grant controls; both original license texts are retained below and the issue remains pending.
 - **BeautifulSoup4 4.15.0:** Its collected `LICENSE` contains the complete MIT license grant and text, followed by attribution notices for incorporated html5lib code and the optional SoupSieve dependency. The accompanying AUTHORS text is also reproduced below. This verifies the content present in the collected official `LICENSE`; no separate `COPYING.txt` was present in the collection.
 - **Requests 2.33.1:** Its collected distribution includes a LICENSE and NOTICE; both texts are reproduced below.
 - **Selenium 4.52.0:** Its collected distribution includes LICENSE and NOTICE, plus a Selenium Manager third-party notice; all are reproduced below.
@@ -63,7 +65,7 @@ The party distributing an executable must independently ensure the applicable MP
 
 ### PyInstaller
 
-The existing notice identifies PyInstaller as a build-time tool, not a ZafBot runtime dependency, and records the upstream license reference https://pyinstaller.org/en/stable/license.html. The collected inventory does not record a PyInstaller version or its license text. The prior notice states that the bootloader exception permits distribution of generated executables without imposing PyInstaller GPL terms on the generated application, provided bundled dependency licenses are respected; verify the terms applicable to the exact build.
+The Windows build logs identify PyInstaller 6.22.3. Its official license documentation describes GPL-2.0-or-later with a bootloader exception, plus Apache-2.0 for specified files. The exception permits generated applications to use their own license, subject to the licenses of bundled dependencies; it does not make ZafBot GPL. The logs also identify Apache-2.0 runtime hooks embedded in the Windows builds. Exact Linux PyInstaller version evidence was not available and remains pending. Details and source references are in the final audit section.
 
 ## Original package license, notice, and attribution texts
 
@@ -9731,3 +9733,196 @@ IMPORTANT: Build each release using the same dependency versions as the target e
 ```
 
 ZafBot is not affiliated with, endorsed by, or sponsored by the authors or maintainers of the third-party projects listed above. This notice is an attribution and license index, not legal advice.
+
+## AUDITORÍA DE CUMPLIMIENTO Y ESTADO DE VERIFICACIÓN
+
+Audit evidence was checked against the published ZafBot CLI v0.1.0 and GUI v1.1.0 Windows and Linux release archives; the Windows GitHub Actions build logs; the official PyPI release files; Selenium 4.52.0; and the crates.io source archives. The source files and hashes below identify the evidence used. This audit does not change application code or the build configuration.
+
+### Python dependency versions in the Windows builds
+
+The CLI and GUI Windows workflow logs both show Python 3.14.10 and the same resolved package versions. The logs are available at [CLI Windows job 132303791682](https://github.com/zlxz-ok/ZafBot/actions/runs/43548028402/job/132303791682) and [GUI Windows job 132302184794](https://github.com/zlxz-ok/ZafBot/actions/runs/43547515758/job/132302184794). The version of each item is exact for those two build runs:
+
+| Package | Windows CLI and GUI |
+|---|---:|
+| beautifulsoup4 | 4.15.0 |
+| customtkinter | 6.0.0 |
+| InquirerPy | 0.3.4 |
+| Rich | 15.0.0 |
+| Selenium | 4.52.0 |
+| Requests | 2.34.2 |
+| soupsieve | 4.1 |
+| typing_extensions | 4.16.0 |
+| darkdetect | 0.8.0 |
+| packaging | 26.3 |
+| pfzy | 0.3.4 |
+| prompt-toolkit | 3.0.53 |
+| wcwidth | 0.9.4 |
+| markdown-it-py | 4.3.0 |
+| mdurl | 0.1.2 |
+| Pygments | 2.21.0 |
+| charset-normalizer | 3.5.2 |
+| idna | 3.20 |
+| urllib3 | 2.8.0 |
+| certifi | 2026.10.23 |
+| trio | 0.35.0 |
+| trio-websocket | 0.12.2 |
+| attrs | 26.1.0 |
+| outcome | 1.3.0.post0 |
+| sniffio | 1.3.1 |
+| sortedcontainers | 2.4.0 |
+| wsproto | 1.3.2 |
+| h11 | 0.16.0 |
+| websocket-client | 1.9.2 |
+
+The Windows build logs show the following changes from the original collection table: Requests 2.34.2, soupsieve 4.1, packaging 26.3, markdown-it-py 4.3.0, charset-normalizer 3.5.2, idna 3.20, and trio 0.35.0. The other versions match the original collection table.
+
+### Python dependency versions in the Linux builds
+
+The Linux release binaries expose the following versions through embedded module version constants or packaged distribution metadata. CLI and GUI agree for these entries except where noted:
+
+| Package | Linux CLI and GUI evidence |
+|---|---|
+| beautifulsoup4 | 4.15.0 |
+| customtkinter | GUI: 6.0.0; CLI: pending verification |
+| Selenium | 4.52.0 |
+| Requests | 2.33.1 |
+| darkdetect | 0.8.0 |
+| packaging | 25.0 |
+| prompt-toolkit | 3.0.53 |
+| wcwidth | 0.9.4 |
+| markdown-it-py | 4.2.0 |
+| mdurl | 0.1.2 |
+| Pygments | 2.21.0 |
+| charset-normalizer | 3.4.4 |
+| idna | 3.18 |
+| urllib3 | 2.8.0 |
+| certifi | 2026.10.23 |
+| trio | 0.34.0 |
+| trio-websocket | 0.12.2 |
+| attrs | 26.1.0 |
+| outcome | 1.3.0.post0 |
+| sniffio | 1.3.1 |
+| sortedcontainers | 2.4.0 |
+| wsproto | 1.3.2 |
+| h11 | 0.16.0 |
+| websocket-client | 1.9.2 |
+| InquirerPy, Rich, soupsieve, typing_extensions, pfzy | Pending: no retained distribution metadata or version constant sufficient to verify the exact Linux artifact version |
+
+`requirements.txt` is unpinned. The Windows build logs give a complete resolved list for those two runs; they do not establish future build versions. No corresponding Linux build logs were available, so the five Linux entries marked pending must not be inferred from the historical collection report.
+
+### Verification of Windows release source license texts
+
+The official source distributions below were downloaded and inspected. For each, the package's license files are byte-for-byte present in the corresponding license blocks above. Their declared license expressions or file contents continue to apply to those exact releases:
+
+| Package/version | Official PyPI source distribution | SHA-256 | License evidence |
+|---|---|---|---|
+| Requests 2.34.2 | [requests-2.34.2.tar.gz](https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz) | `f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed` | Apache-2.0; `LICENSE` and `NOTICE` match the preserved texts. |
+| packaging 26.3 | [packaging-26.3.tar.gz](https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz) | `94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79` | Apache-2.0 OR BSD-2-Clause; `LICENSE`, `LICENSE.APACHE`, and `LICENSE.BSD` match. |
+| markdown-it-py 4.3.0 | [markdown_it_py-4.3.0.tar.gz](https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz) | `91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa` | The package `LICENSE` and `LICENSE.markdown-it` match the preserved license texts. |
+| charset-normalizer 3.5.2 | [charset_normalizer-3.5.2.tar.gz](https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz) | `39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef` | MIT; `LICENSE` matches. The sdist also has a test-data notice described below. |
+| idna 3.20 | [idna-3.20.tar.gz](https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz) | `a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44` | BSD-3-Clause; `LICENSE.md` matches. |
+| trio 0.35.0 | [trio-0.35.0.tar.gz](https://files.pythonhosted.org/packages/9c/e2/1db4e79abb730bbf048c1024a622b0e1e895f5b0e18c59f3f6b3e4b296ef/trio-0.35.0.tar.gz) | `7efb295c78a0ecd1235c5759e620b5da564ca80d2efcb0055423588547248b96` | MIT OR Apache-2.0; `LICENSE`, `LICENSE.APACHE2`, and `LICENSE.MIT` match. |
+| soupsieve 4.1 | [soupsieve-4.1.tar.gz](https://files.pythonhosted.org/packages/95/48/21a393ff731b8f928fa4f8176f9a7ceba2252ee60a5149f25b45c292aa5c/soupsieve-4.1.tar.gz) | `ca9abf7126667010d8f6e9b39bfc1bc3b23c8aed9bcb0f54a754dde969bb8aab` | MIT; `LICENSE.md` is byte-for-byte identical to the preserved SoupSieve license text. |
+
+The charset-normalizer 3.4.4 and 3.5.2 source distributions carry this additional `data/NOTICE.md` for test fixtures. It is not a notice for the installed library's MIT license. None of the four inspected ZafBot release archives contains files under `charset_normalizer/data/`, so these test fixtures and this fixture-specific notice are not distributed in those executables. The notice text follows verbatim:
+
+```text
+Included and Redistributed Files
+---------------------------------
+
+17 files are included in the source distribution tar. They are used to verify the standard functions of
+this library. They are mandatory to run `pytest` but not required to make the lib usable after install.
+They DO NOT guarantee that the detection-coverage will not regress.
+
+Those are EITHER pulled from Wikipedia _(CC-BY-SA)_ OR public domain archive.
+You SHALL NOT modify any of those files without explicit approval.
+```
+
+### CustomTkinter 6.0.0 license discrepancy
+
+The discrepancy is present in the exact PyPI release and in upstream; it is not an artifact of the earlier collection:
+
+| Evidence | Source and result |
+|---|---|
+| PyPI release metadata | [customtkinter 6.0.0 JSON](https://pypi.org/pypi/customtkinter/6.0.0/json): CC0-1.0 license metadata and MIT classifier. |
+| PyPI wheel | [customtkinter-6.0.0-py3-none-any.whl](https://files.pythonhosted.org/packages/b0/63/e2d3387432c5a94dec64031c86b5ba737216de7e7490abb55efd64dec054/customtkinter-6.0.0-py3-none-any.whl); SHA-256 `704fcbf1d2fca06bd7881b0afacfae72aed9864c9b6de2870e632e55eb3a0456`. |
+| PyPI source distribution | [customtkinter-6.0.0.tar.gz](https://files.pythonhosted.org/packages/c4/36/aee6ed9171a5a232da66a8b257752bd03d25b487c9d67ba367ad159bd976/customtkinter-6.0.0.tar.gz); SHA-256 `c782df167bc64ab3fc3140286df06967ac2de4dcc97dd5958426fe9c1a98057b`. |
+| Upstream tag | [`v6.0.0/setup.cfg`](https://github.com/TomSchimansky/CustomTkinter/blob/v6.0.0/setup.cfg) declares CC0-1.0; [`v6.0.0/LICENSE`](https://github.com/TomSchimansky/CustomTkinter/blob/v6.0.0/LICENSE) contains MIT, Copyright (c) 2023 Tom Schimansky. |
+
+The Windows build logs resolve CustomTkinter 6.0.0 in both builds. The GUI Linux artifact contains version 6.0.0; the CLI Linux artifact's inclusion/version is not established by the available evidence. The MIT and CC0-1.0 full texts above remain available, but neither source resolves the legal conflict. Do not select one declaration by assumption; obtaining authoritative clarification from the upstream copyright holder remains outstanding.
+
+### Certifi 2026.10.23 (MPL-2.0): four-artifact verification
+
+All four release artifacts contain Certifi 2026.10.23. The embedded `cacert.pem` is 235,863 bytes and has SHA-256 `2ef52ad56b4803e264045c915e55c236cbfa045b84b81efefc218a19eb44bd2b`. The exact official PyPI source distribution is [certifi-2026.10.23.tar.gz](https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz), SHA-256 `a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd`. The archive contains the corresponding source tree, `PKG-INFO`, and MPL-2.0 license notice; the complete MPL-2.0 text is reproduced above.
+
+The earlier verbatim collection report records that the source archive was once present locally. That historical statement does not mean the archive remains in the project root; the verified PyPI source link above is the current source reference. The party distributing each executable must still ensure the applicable MPL source-availability requirements are met for that exact executable. A link in this document is not a representation that all distribution obligations are automatically satisfied.
+
+### Selenium Manager 0.4.52 and Rust crates
+
+Selenium 4.52.0 and Selenium Manager 0.4.52 are present in all four ZafBot artifacts. The packaged Selenium Manager executables for the supported targets match the files in the official Selenium 4.52.0 PyPI wheel byte-for-byte; the wheel's SHA-256 is `caa2860d486f71cdeb21fee3248c2f604bba590120dfb4d3d18c4d7cf97c6f1f`. The manager binary hashes are:
+
+| Target binary | SHA-256 |
+|---|---|
+| Linux ARM64 | `7d8b23b3832d2b5cdd93ab6a5be5301acf5bbb7b0c2caeae01ab0f3504dff03b` |
+| Linux x86_64 | `4df44df89639564b90421c7a57f5aa2f061b8d17b093bbadc57dd305270a0364` |
+| macOS | `67dacc4eae657046c860eb2e336f69778d85aa9064f130d141eafcbbd45926a2` |
+| Windows | `e6d1702bbcefab848913b0ef73bfae69a510e75ffbc970ae5ba49000c9c6778f` |
+
+The packaged manager version reports `0.4.52`. It is shipped with Selenium and is not fetched at runtime. Selenium Manager can, when needed, fetch browser drivers or browsers; that does not mean the manager itself is downloaded. The Selenium `4.52.0` upstream source tag resolves to commit `5b37fd4d98c08d6a43a0790417f91b8f6f32fb5c`; its [`rust/Cargo.toml`](https://github.com/SeleniumHQ/selenium/blob/selenium-4.52.0/rust/Cargo.toml) identifies Selenium Manager 0.4.52 under Apache-2.0. The four bundled manager binaries, SBOM, and manager notice match the official Selenium wheel, so no local change to those distributed components was detected.
+
+The manager's complete license notice is reproduced in the collected Selenium Manager material above. The CycloneDX SBOM is present in the inspected artifacts. They report different aggregates: the SBOM has 312 component records and 291 distinct names; the notice's license-category counts sum to 296; upstream `Cargo.lock` has 325 package entries and 304 distinct names, including development dependencies. These counts describe different source files/scopes; their exact reconciliation is pending. The six MPL-2.0 crates named in both the notice and SBOM were downloaded from crates.io. The archive SHA-256 values match the crates.io registry, Cargo.lock checksums, and SBOM:
+
+| Crate | Version | Official source archive | SHA-256 |
+|---|---:|---|---|
+| apple-flat-package | 0.20.0 | [crates.io download](https://crates.io/api/v1/crates/apple-flat-package/0.20.0/download) | `9c9d5a1fd8af4a376cc33d7e816a13f8ce127d52101f5dbc8061fb595397bea0` |
+| apple-xar | 0.20.0 | [crates.io download](https://crates.io/api/v1/crates/apple-xar/0.20.0/download) | `9631e781df71ebd049d7b4988cdae88712324cb20eb127fd79026bc8f1335d93` |
+| cpio-archive | 0.10.0 | [crates.io download](https://crates.io/api/v1/crates/cpio-archive/0.10.0/download) | `f11d34b07689c21889fc89bd7cc885b3244b0157bbededf4a1c159832cd0df05` |
+| cryptographic-message-syntax | 0.27.0 | [crates.io download](https://crates.io/api/v1/crates/cryptographic-message-syntax/0.27.0/download) | `97a99e58d7755c646cb3f2a138d99f90da4c495282e1700b82daff8a48759ce0` |
+| x509-certificate | 0.24.0 | [crates.io download](https://crates.io/api/v1/crates/x509-certificate/0.24.0/download) | `e57b9f8bcae7c1f36479821ae826d75050c60ce55146fd86d3553ed2573e2762` |
+| option-ext | 0.2.0 | [crates.io download](https://crates.io/api/v1/crates/option-ext/0.2.0/download) | `04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d` |
+
+Each downloaded crate declares MPL-2.0 and contains its license file. These six crate archives are the exact corresponding source downloads; the package-level MPL text is already included in the Selenium Manager notices above. The evidence supports the crate identities and upstream sources, with no local modifications detected in those source archives or the bundled manager binaries. The SBOM identifies these crates as resolved components; it does not by itself establish that each is linked into every platform-specific manager binary. Per-target linkage is pending. Selenium Manager itself is Apache-2.0; the presence of these six MPL-2.0 dependencies does not make all Selenium, all of Selenium Manager, or ZafBot MPL-2.0. The distributor must preserve notices and make the corresponding MPL-covered source available as required; these links identify the exact sources but do not claim that a link alone resolves every distribution-specific obligation.
+
+### PyInstaller 6.22.3 and generated executables
+
+Both Windows build logs show PyInstaller 6.22.3 and `pyinstaller-hooks-contrib` 2026.10. The official PyInstaller 6.22.3 source archive is [pyinstaller-6.22.3.tar.gz](https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz), SHA-256 `05eb2f5615503e72939a7224d68b4aff572c6b0438ee4a17d0a4b481f399362d`. Its [`COPYING.txt`](https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/COPYING.txt) identifies PyInstaller as GPL-2.0-or-later with a bootloader exception and specifies Apache-2.0 for runtime hooks and additional runtime modules. The versioned [PyInstaller license documentation](https://pyinstaller.org/en/v6.22.3/license.html) states that generated executables may use the application's chosen license if the bundled dependencies' licenses are respected; it also states that the generated application need not include PyInstaller's license file or PyInstaller acknowledgements.
+
+The bootloader exception in `COPYING.txt` states, verbatim:
+
+```text
+In addition to the permissions in the GNU General Public License, the
+authors give you unlimited permission to link or embed compiled bootloader
+and related files into combinations with other programs, and to distribute
+those combinations without any restriction coming from the use of those
+files. (The General Public License restrictions do apply in other respects;
+for example, they cover modification of the files, and distribution when
+not linked into a combined executable.)
+```
+
+The Windows build logs show these Apache-2.0 runtime hooks embedded in the generated applications: `pyi_rth_inspect.py` and `pyi_rth_pkgutil.py` (Copyright (c) 2021-2023, PyInstaller Development Team); `pyi_rth_setuptools.py` (2022-2023); `pyi_rth_multiprocessing.py` (2017-2023); and `pyi_rth__tkinter.py` (2013-2023). The full Apache-2.0 text is already reproduced above. These hook notices do not change ZafBot's MIT license. The GPL bootloader exception likewise does not impose GPL on ZafBot's own source. Modifications to PyInstaller itself, if distributed, would be a separate matter and are not part of this documentation-only change.
+
+The exact PyInstaller version for the Linux executables could not be established: the available build workflows/logs cover the Windows builds, and the Linux artifacts do not retain PyInstaller build-tool distribution metadata. This remains pending rather than inferred from the Windows version.
+
+### Distribution and scope
+
+- `LICENSE` remains the MIT license for ZafBot and retains its original copyright holder and text.
+- The complete license texts and attribution blocks collected for the Python dependencies remain in this document. The updated Windows package versions listed above were checked against their exact source distributions; where the text was unchanged, it is not duplicated.
+- The Selenium Manager notices include its other Rust dependency license families as well as the six MPL-2.0 crate notices. Do not describe every Rust crate or Selenium Manager itself as MPL-2.0.
+- These local documentation changes do not update previously published GitHub release assets. The existing [CLI v0.1.0](https://github.com/zlxz-ok/ZafBot/releases/tag/v0.1.0) and [GUI v1.1.0](https://github.com/zlxz-ok/ZafBot/releases/tag/v1.1.0) releases must be updated separately if their accompanying notices or source references are to be replaced. No external release was changed in this task.
+- Because `requirements.txt` remains unpinned, future builds may resolve different package versions and require a refreshed version/license/source check before distribution.
+
+### Status summary
+
+| Status | Finding |
+|---|---|
+| RESUELTO | ZafBot's own `LICENSE` remains MIT and unmodified. The Windows CLI and GUI package versions are verified from their build logs; the corresponding license files were checked against the exact Windows source distributions. |
+| VERIFICADO | Certifi 2026.10.23, its bundled CA file hash, official source archive, and MPL-2.0 notice were checked in all four release artifacts. |
+| VERIFICADO | Selenium 4.52.0 and Selenium Manager 0.4.52 are included; the manager binaries match the official Selenium wheel. All six MPL-2.0 crate sources, versions, license declarations, and SHA-256 values were checked against official crates.io downloads, Cargo.lock, and the SBOM. |
+| VERIFICADO | PyInstaller 6.22.3, its GPL bootloader exception, the Apache-2.0 runtime hooks observed in both Windows build logs, and the official license guidance were checked for the Windows builds. |
+| PENDIENTE | CustomTkinter 6.0.0 has a verified but unresolved CC0-1.0 metadata / MIT LICENSE and classifier conflict. No single license is selected by assumption. |
+| PENDIENTE | Exact Linux artifact versions for InquirerPy, Rich, soupsieve, typing_extensions, pfzy, and CustomTkinter in the Linux CLI are not established by retained metadata or build logs. |
+| PENDIENTE | The exact PyInstaller version and runtime hooks used for the Linux builds are not established. |
+| PENDIENTE | The Selenium Manager NOTICE/SBOM/Cargo.lock package-count aggregates (296, 312/291, and 325/304 respectively) have not been reconciled. The six MPL crates themselves are identified and verified. |
+| PENDIENTE | The manager SBOM identifies the six MPL crates as resolved components, but does not independently prove that every crate is linked into every platform-specific manager binary. |
+| PENDIENTE | Previously published GitHub release assets were not updated by this repository-only task. A distributor must ensure that the notices and the exact source access required for each binary accompany the distribution; this document does not assert that a link alone automatically fulfils those obligations. |
+| NO APLICA | The presence of PyInstaller under its bootloader exception does not require relicensing ZafBot under GPL. The six MPL-2.0 Rust crates do not, solely by their presence, require publication of all Selenium or ZafBot source code; obligations remain applicable to the MPL-covered files and any modifications to them. |
